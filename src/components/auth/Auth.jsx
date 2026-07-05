@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6747a67d1f10c72341c0395d613eb687c7678e80
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
@@ -21,6 +25,7 @@ export default function Auth() {
       const data = await res.json();
 
       if (res.ok) {
+<<<<<<< HEAD
         // Важно: сохраняем с правильным именем поля
         localStorage.setItem('user', JSON.stringify({
           id: data.id,
@@ -33,17 +38,37 @@ export default function Auth() {
         } else {
           alert('Регистрация прошла успешно! Теперь войдите.');
           setIsLogin(true);
+=======
+          localStorage.setItem('user', JSON.stringify(data));
+          // window.location.reload();
+        if (isLogin) {
+          // if (data.isAdmin) {
+          //   navigate('/');
+          // } 
+          navigate('/');
+        } else {
+          setIsLogin(true);
+          alert('Регистрация прошла успешно! Теперь войдите.');
+>>>>>>> 6747a67d1f10c72341c0395d613eb687c7678e80
         }
       } else {
         alert(data.error || 'Произошла ошибка');
       }
     } catch (err) {
+<<<<<<< HEAD
       console.error(err);
       alert('Нет связи с сервером');
+=======
+      alert('Нет связи с сервером',err);
+>>>>>>> 6747a67d1f10c72341c0395d613eb687c7678e80
     }
   };
 
   return (
+<<<<<<< HEAD
+=======
+    
+>>>>>>> 6747a67d1f10c72341c0395d613eb687c7678e80
     <div className="min-h-screen flex items-center justify-center bg-gray-50 font-sans p-4">
       <div className="max-w-md w-full bg-white p-8 rounded-xl shadow-sm border border-gray-100">
         <h2 className="text-2xl font-bold text-[#333] mb-6 text-center">
